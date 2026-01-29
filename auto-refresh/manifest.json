@@ -2,7 +2,7 @@
 {
   "manifest_version": 3,
   "name": "Auto Page Refresher",
-  "version": "1.0",
+  "version": "1.1",
   "description": "Automatically refresh pages at set intervals with URL rotation",
   "permissions": ["storage", "tabs", "activeTab"],
   "action": {

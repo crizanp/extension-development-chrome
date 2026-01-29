@@ -5,30 +5,25 @@ let currentIndex = 0;
 let currentTabId = null;
 let currentUrl = '';
 
-// Get URL domain/origin for storage key
 function getUrlKey(url) {
   try {
     const urlObj = new URL(url);
-    // Use origin (protocol + domain) as key
     return `url_${urlObj.origin}`;
   } catch (e) {
     return null;
   }
 }
 
-// Get current tab and load its settings based on URL
 async function init() {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   currentTabId = tab.id;
   currentUrl = tab.url;
   
-  // Display current URL
   document.getElementById('currentUrl').textContent = currentUrl;
   
   const urlKey = getUrlKey(currentUrl);
   if (!urlKey) return;
   
-  // Load settings for this URL
   chrome.storage.local.get([urlKey, 'activeUrls'], (result) => {
     const urlData = result[urlKey];
     const activeUrls = result.activeUrls || {};
@@ -46,7 +41,6 @@ async function init() {
       renderUrlList();
     }
     
-    // Check if this URL is currently running
     if (activeUrls[urlKey]) {
       isRunning = true;
       currentIndex = activeUrls[urlKey].currentIndex || 0;

@@ -1,8 +1,6 @@
 
-// Store active refreshers by URL key
 const activeRefreshers = new Map();
 
-// Restore all active URLs on startup
 chrome.runtime.onStartup.addListener(async () => {
   await restoreAllUrls();
 });
@@ -11,19 +9,16 @@ chrome.runtime.onInstalled.addListener(async () => {
   await restoreAllUrls();
 });
 
-// When a tab is updated, check if it matches an active URL
 chrome.tabs.onUpdated.addListener(async (tabId, changeInfo, tab) => {
   if (changeInfo.status === 'complete' && tab.url) {
     const urlKey = getUrlKey(tab.url);
     if (!urlKey) return;
     
-    // Check if this URL should be auto-refreshing
     const result = await chrome.storage.local.get([urlKey, 'activeUrls']);
     const urlData = result[urlKey];
     const activeUrls = result.activeUrls || {};
     
     if (activeUrls[urlKey] && urlData && !activeRefreshers.has(urlKey)) {
-      // Start refreshing this tab
       startUrlRefresh({
         interval: urlData.interval,
         urls: urlData.urls || [],
@@ -33,16 +28,13 @@ chrome.tabs.onUpdated.addListener(async (tabId, changeInfo, tab) => {
         currentIndex: activeUrls[urlKey].currentIndex || 0
       });
       
-      // Update active URLs with new tab ID
       activeUrls[urlKey].tabId = tabId;
       chrome.storage.local.set({ activeUrls });
     }
   }
 });
 
-// Clean up when tab is closed
 chrome.tabs.onRemoved.addListener((tabId) => {
-  // Find and stop any refresher using this tab
   for (const [urlKey, refresher] of activeRefreshers.entries()) {
     if (refresher.tabId === tabId) {
       stopUrlRefresh(urlKey);
@@ -68,14 +60,11 @@ async function restoreAllUrls() {
     
     if (!urlData) continue;
     
-    // Check if the tab still exists
     try {
       const tab = await chrome.tabs.get(activeData.tabId);
       
-      // Verify the tab URL matches
       const tabUrlKey = getUrlKey(tab.url);
       if (tabUrlKey === urlKey) {
-        // Restart refresher
         startUrlRefresh({
           interval: urlData.interval,
           urls: urlData.urls || [],
@@ -86,8 +75,6 @@ async function restoreAllUrls() {
         });
       }
     } catch (e) {
-      // Tab doesn't exist, keep the URL in activeUrls
-      // It will auto-start when user visits that URL again
     }
   }
 }
@@ -104,7 +91,6 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 });
 
 function startUrlRefresh({ interval, urls, loop, tabId, urlKey, currentIndex = 0 }) {
-  // Stop existing refresher for this URL
   stopUrlRefresh(urlKey);
   
   const refresher = {
@@ -119,10 +105,8 @@ function startUrlRefresh({ interval, urls, loop, tabId, urlKey, currentIndex = 0
     urlKey: urlKey
   };
   
-  // Update badge
   updateBadge(tabId, refresher.secondsRemaining);
   
-  // Start countdown
   refresher.countdownInterval = setInterval(() => {
     refresher.secondsRemaining--;
     updateBadge(tabId, refresher.secondsRemaining);
@@ -135,7 +119,6 @@ function startUrlRefresh({ interval, urls, loop, tabId, urlKey, currentIndex = 0
   // Refresh immediately
   refreshPage(refresher);
   
-  // Then set interval
   refresher.intervalId = setInterval(() => {
     refreshPage(refresher);
   }, interval * 1000);
@@ -146,20 +129,17 @@ function startUrlRefresh({ interval, urls, loop, tabId, urlKey, currentIndex = 0
 function refreshPage(refresher) {
   const { tabId, urlKey, urls } = refresher;
   
-  // Check if tab still exists
   chrome.tabs.get(tabId, (tab) => {
     if (chrome.runtime.lastError) {
       stopUrlRefresh(urlKey);
       return;
     }
     
-    // If no URLs, just reload the tab
     if (urls.length === 0) {
       chrome.tabs.reload(tabId);
       return;
     }
     
-    // Otherwise, cycle through URLs
     const url = urls[refresher.currentIndex];
     
     chrome.tabs.update(tabId, { url }, (updatedTab) => {
@@ -180,7 +160,6 @@ function refreshPage(refresher) {
         }
       }
       
-      // Update active URLs storage
       chrome.storage.local.get(['activeUrls'], (result) => {
         const activeUrls = result.activeUrls || {};
         if (activeUrls[urlKey]) {
@@ -189,7 +168,6 @@ function refreshPage(refresher) {
         }
       });
       
-      // Notify popup
       chrome.runtime.sendMessage({ 
         action: 'updateIndex', 
         index: refresher.currentIndex,
@@ -220,7 +198,6 @@ function stopUrlRefresh(urlKey) {
     activeRefreshers.delete(urlKey);
   }
   
-  // Remove from active URLs
   chrome.storage.local.get(['activeUrls'], (result) => {
     const activeUrls = result.activeUrls || {};
     delete activeUrls[urlKey];
