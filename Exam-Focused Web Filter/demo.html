@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ExamFocus Demo Page - Test Your Extension</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+      line-height: 1.8;
+      background: #f5f5f5;
+    }
+    
+    .header {
+      background: linear-gradient(135deg, #004E89 0%, #003A6B 100%);
+      color: white;
+      padding: 40px;
+      border-radius: 16px;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+    
+    .header h1 {
+      margin: 0 0 10px 0;
+      font-size: 2.5em;
+    }
+    
+    .header p {
+      margin: 0;
+      opacity: 0.9;
+      font-size: 1.2em;
+    }
+    
+    .instructions {
+      background: #fff3cd;
+      border-left: 4px solid #ffc107;
+      padding: 20px;
+      margin-bottom: 30px;
+      border-radius: 8px;
+    }
+    
+    .instructions h2 {
+      margin-top: 0;
+      color: #856404;
+    }
+    
+    .content-section {
+      background: white;
+      padding: 30px;
+      margin-bottom: 30px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    
+    .content-section h2 {
+      color: #004E89;
+      border-bottom: 3px solid #FFD23F;
+      padding-bottom: 10px;
+      margin-top: 0;
+    }
+    
+    .relevant-content {
+      border-left: 4px solid #06D6A0;
+      padding-left: 20px;
+      margin: 20px 0;
+    }
+    
+    .irrelevant-content {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 8px;
+      margin: 20px 0;
+    }
+    
+    .footer {
+      text-align: center;
+      color: #666;
+      padding: 20px;
+      margin-top: 40px;
+    }
+    
+    .highlight-box {
+      background: #e7f5ff;
+      border: 2px solid #0077cc;
+      padding: 15px;
+      border-radius: 8px;
+      margin: 15px 0;
+    }
+    
+    code {
+      background: #f4f4f4;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>🎯 ExamFocus Demo Page</h1>
+    <p>Test your extension with mixed relevant and irrelevant content!</p>
+  </div>
+
+  <div class="instructions">
+    <h2>📋 How to Test</h2>
+    <ol>
+      <li>Open the <strong>ExamFocus extension</strong> from your Chrome toolbar</li>
+      <li>Select <strong>Exam: SAT</strong> (or your choice)</li>
+      <li>Enter <strong>Subject: Mathematics</strong></li>
+      <li>Set intensity and click <strong>"Apply & Focus"</strong></li>
+      <li>Watch this page transform! Relevant content will be highlighted, irrelevant will be blurred.</li>
+    </ol>
+  </div>
+
+  <div class="content-section">
+    <h2>📐 SAT Mathematics Concepts</h2>
+    
+    <div class="relevant-content">
+      <h3>Algebra Problems</h3>
+      <p>
+        The SAT Math section tests your understanding of algebra, problem-solving, 
+        and data analysis. Key concepts include solving linear equations, 
+        understanding functions, and working with polynomials.
+      </p>
+      <p>
+        Example problem: If 3x + 7 = 22, what is the value of x? To solve this equation,
+        we first subtract 7 from both sides: 3x = 15. Then divide both sides by 3 to get x = 5.
+      </p>
+    </div>
+
+    <div class="relevant-content">
+      <h3>Geometry Formulas</h3>
+      <p>
+        Important geometry formulas for the SAT include the area of a circle (πr²),
+        the Pythagorean theorem (a² + b² = c²), and the volume of a rectangular prism (l × w × h).
+      </p>
+      <p>
+        Remember: The SAT provides a formula sheet, but understanding how to apply these 
+        formulas in different problem contexts is crucial for success on test day.
+      </p>
+    </div>
+
+    <div class="highlight-box">
+      <strong>Study Tip:</strong> Practice time management. The SAT Math section gives you 
+      about 1-1.5 minutes per question. Learn to identify quickly solvable problems and 
+      don't spend too much time on any single question.
+    </div>
+  </div>
+
+  <div class="content-section">
+    <h2>🎮 Gaming News and Entertainment</h2>
+    
+    <div class="irrelevant-content">
+      <h3>Latest Video Game Releases</h3>
+      <p>
+        The gaming industry continues to thrive with exciting new releases this month.
+        Popular titles include action-adventure games, multiplayer shooters, and 
+        role-playing games that offer immersive storytelling experiences.
+      </p>
+      <p>
+        Gaming consoles have seen major updates this year, with improved graphics
+        cards and faster processing speeds. Virtual reality gaming is also becoming
+        more mainstream with affordable headset options.
+      </p>
+    </div>
+
+    <div class="irrelevant-content">
+      <h3>Movie Recommendations</h3>
+      <p>
+        This weekend's top movies at the box office include several blockbuster films.
+        Critics are raving about the cinematography and special effects in the latest
+        science fiction thriller. Meanwhile, a heartwarming drama has been nominated
+        for several prestigious awards.
+      </p>
+    </div>
+  </div>
+
+  <div class="content-section">
+    <h2>📊 SAT Test Taking Strategies</h2>
+    
+    <div class="relevant-content">
+      <h3>Understanding the Math Section</h3>
+      <p>
+        The SAT Math section is divided into two parts: one allows calculator use,
+        the other doesn't. Both sections test your knowledge of algebra, problem-solving,
+        data analysis, and advanced mathematical concepts. The test emphasizes real-world
+        applications and multi-step problem solving.
+      </p>
+      <p>
+        Key areas to focus on include: linear equations and inequalities, systems of 
+        equations, functions, quadratic equations, exponential relationships, ratios,
+        proportions, percentages, and unit conversions.
+      </p>
+    </div>
+
+    <div class="relevant-content">
+      <h3>Problem-Solving Techniques</h3>
+      <p>
+        Learn to plug in numbers for algebra problems. This strategy can help you 
+        solve complex algebraic expressions by testing answer choices. Also, remember
+        to draw diagrams for geometry problems - visualization helps understand spatial
+        relationships and can make difficult problems much easier to solve.
+      </p>
+    </div>
+
+    <div class="highlight-box">
+      <strong>Important Note:</strong> The SAT is scored from 400-1600, with the Math 
+      section contributing 200-800 points. Understanding the scoring system can help 
+      you set realistic goals and track your progress during practice tests.
+    </div>
+  </div>
+
+  <div class="content-section">
+    <h2>🍕 Food and Recipes</h2>
+    
+    <div class="irrelevant-content">
+      <h3>Delicious Pizza Recipes</h3>
+      <p>
+        Making homemade pizza is easier than you think! Start with a simple dough recipe
+        using flour, yeast, water, and olive oil. Let it rise for an hour, then roll it out
+        into your desired shape. Top with tomato sauce, mozzarella cheese, and your favorite
+        toppings like pepperoni, mushrooms, or bell peppers.
+      </p>
+      <p>
+        For a crispy crust, preheat your oven to the highest temperature (usually 500°F)
+        and use a pizza stone if available. Bake for 10-12 minutes until the cheese is
+        bubbly and the crust is golden brown. Enjoy your homemade pizza with friends
+        and family!
+      </p>
+    </div>
+
+    <div class="irrelevant-content">
+      <h3>Healthy Breakfast Ideas</h3>
+      <p>
+        Start your morning right with nutritious breakfast options. Overnight oats
+        with fresh berries and honey provide sustained energy throughout the day.
+        Scrambled eggs with vegetables offer protein and essential nutrients. Don't
+        forget to stay hydrated by drinking plenty of water!
+      </p>
+    </div>
+  </div>
+
+ <div class="content-section">
+    <h2>✏️ Practice Problems</h2>
+    
+    <div class="relevant-content">
+      <h3>Sample SAT Math Questions</h3>
+      <p>
+        <strong>Question 1:</strong> If y = 3x + 2 and x = 4, what is the value of y?<br>
+        Solution: Substitute x = 4 into the equation: y = 3(4) + 2 = 12 + 2 = 14
+      </p>
+      <p>
+        <strong>Question 2:</strong> The perimeter of a rectangle is 36 inches. If the 
+        length is twice the width, what is the width?<br>
+        Solution: Let w = width, then length = 2w. Perimeter = 2(w + 2w) = 36. 
+        Solving: 6w = 36, so w = 6 inches.
+      </p>
+    </div>
+
+    <div class="highlight-box">
+      <strong>Remember:</strong> Consistent practice is key to improving your SAT Math score.
+      Work through official practice tests, analyze your mistakes, and focus on understanding
+      concepts rather than just memorizing formulas. Good luck with your exam preparation!
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>
+      <strong>ExamFocus Extension Demo</strong><br>
+      This page contains a mix of SAT Math-relevant content (should be highlighted) 
+      and irrelevant content (should be blurred).<br>
+      Try different subjects and exams to see how the filtering changes!
+    </p>
+    <p style="margin-top: 20px; color: #999; font-size: 0.9em;">
+      © 2026 ExamFocus | Made with ❤️ for students by students.
+    </p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ExamFocus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <rect x="4" y="6" width="24" height="20" rx="2" fill="currentColor" opacity="0.2"/>
+          <path d="M8 10h16M8 15h12M8 20h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="24" cy="8" r="6" fill="#FF6B35"/>
+          <path d="M24 5v6M21 8h6" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h1>ExamFocus</h1>
+      <div class="status-indicator" id="statusIndicator">
+        <div class="status-dot"></div>
+      </div>
+    </div>
+
+    <div class="main-content">
+      <div class="toggle-section">
+        <div class="toggle-header">
+          <span class="toggle-label">Focus Mode</span>
+          <label class="toggle-switch">
+            <input type="checkbox" id="enableFilter">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="config-section" id="configSection">
+        <div class="input-group">
+          <label for="examName">Exam Name</label>
+          <select id="examName" class="custom-select">
+            <option value="">Select your exam...</option>
+            <option value="SAT">SAT</option>
+            <option value="ACT">ACT</option>
+            <option value="GRE">GRE</option>
+            <option value="GMAT">GMAT</option>
+            <option value="MCAT">MCAT</option>
+            <option value="LSAT">LSAT</option>
+            <option value="TOEFL">TOEFL</option>
+            <option value="IELTS">IELTS</option>
+            <option value="AP">AP Exams</option>
+            <option value="IB">IB Exams</option>
+            <option value="GATE">GATE</option>
+            <option value="JEE">JEE</option>
+            <option value="NEET">NEET</option>
+            <option value="UPSC">UPSC</option>
+            <option value="Midterm">Midterm Exam</option>
+            <option value="Final">Final Exam</option>
+            <option value="custom">Custom Exam</option>
+          </select>
+        </div>
+
+        <div class="input-group" id="customExamGroup" style="display: none;">
+          <label for="customExamName">Custom Exam Name</label>
+          <input type="text" id="customExamName" placeholder="Enter exam name..." class="custom-input">
+        </div>
+
+        <div class="input-group">
+          <label for="subject">Subject</label>
+          <input type="text" id="subject" placeholder="e.g., Mathematics, Biology, Physics..." class="custom-input">
+        </div>
+
+        <div class="input-group">
+          <label for="focusLevel">Filter Intensity</label>
+          <div class="slider-container">
+            <input type="range" id="focusLevel" min="1" max="3" value="2" class="range-slider">
+            <div class="slider-labels">
+              <span>Mild</span>
+              <span>Medium</span>
+              <span>Strong</span>
+            </div>
+          </div>
+        </div>
+
+        <button id="applyBtn" class="apply-btn">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M10 2v16M3 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Apply & Focus
+        </button>
+      </div>
+
+      <div class="stats-section" id="statsSection" style="display: none;">
+        <div class="stat-card">
+          <div class="stat-icon">📊</div>
+          <div class="stat-info">
+            <div class="stat-value" id="relevanceScore">--</div>
+            <div class="stat-label">Page Relevance</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">✨</div>
+          <div class="stat-info">
+            <div class="stat-value" id="highlightCount">--</div>
+            <div class="stat-label">Highlighted</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">👻</div>
+          <div class="stat-info">
+            <div class="stat-value" id="blurCount">--</div>
+            <div class="stat-label">Blurred</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-panel">
+        <div class="info-icon">💡</div>
+        <div class="info-text">
+          ExamFocus uses AI to analyze page content and highlight exam-relevant information while blurring distractions.
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <button id="resetBtn" class="footer-btn">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M2 8a6 6 0 1 1 12 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M2 4v4h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Reset
+      </button>
+      <button id="settingsBtn" class="footer-btn">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <circle cx="8" cy="8" r="2" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M8 2v2M8 12v2M14 8h-2M4 8H2M12.5 3.5l-1.4 1.4M4.9 11.1l-1.4 1.4M12.5 12.5l-1.4-1.4M4.9 4.9L3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        Settings
+      </button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
